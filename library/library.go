@@ -20,6 +20,7 @@ type Library struct {
 	books map[string]Book
 }
 
+// NewLibrary creates a library with an empty book map.
 func NewLibrary() *Library {
 	return &Library{
 		books: make(map[string]Book),
@@ -69,6 +70,7 @@ func (l *Library) ReturnBook(id string) error {
 	return nil
 }
 
+// ListAvailableBooks returns books that are not borrowed.
 func (l *Library) ListAvailableBooks() []Book {
 	var available []Book
 
@@ -85,6 +87,7 @@ func (l *Library) ListAvailableBooks() []Book {
 	return available
 }
 
+// Run starts the library menu.
 func Run() {
 	lib := NewLibrary()
 	reader := bufio.NewReader(os.Stdin)
