@@ -5,6 +5,7 @@ import (
 	"math"
 )
 
+// Shape defines methods for calculating area and perimeter.
 type Shape interface {
 	Area() float64
 	Perimeter() float64
