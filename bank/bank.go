@@ -4,11 +4,13 @@ import (
 	"fmt"
 )
 
+// Transaction stores information about a bank operation.
 type Transaction struct {
 	Type   string
 	Amount float64
 }
 
+// BankAccount stores account information and transaction history.
 type BankAccount struct {
 	AccountNumber string
 	HolderName    string
@@ -58,6 +60,7 @@ func (b *BankAccount) GetBalance() float64 {
 	return b.Balance
 }
 
+// ShowTransactions prints all operations made on the account.
 func (b *BankAccount) ShowTransactions() {
 	fmt.Println("\n=== Transaction History ===")
 
@@ -71,6 +74,7 @@ func (b *BankAccount) ShowTransactions() {
 	}
 }
 
+// Run starts the bank account menu.
 func Run() {
 	account := BankAccount{
 		AccountNumber: "123456",
