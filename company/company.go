@@ -37,6 +37,7 @@ type Company struct {
 	employees map[uint64]Employee
 }
 
+// NewCompany creates a company with an empty employee map.
 func NewCompany() *Company {
 	return &Company{
 		employees: make(map[uint64]Employee),
@@ -52,6 +53,7 @@ func (c *Company) AddEmployee(id uint64, e Employee) error {
 	return nil
 }
 
+// ListEmployees prints details of all employees.
 func (c *Company) ListEmployees() {
 	for _, employee := range c.employees {
 		fmt.Println(employee.GetDetails())
